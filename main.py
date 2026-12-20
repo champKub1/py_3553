@@ -28,14 +28,14 @@ ml = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Load the model at startup
-    ml["model"] = joblib.load("model.joblib")
+    ml["model"] = joblib.load("model_3553.joblib")
     yield
     # Cleanup code can go here if needed
     ml.clear()
 
 
 
-app = FastAPI(title="Fliht Price API", lifespan=lifespan)
+app = FastAPI(title="Fliht Price API-thammanoon", lifespan=lifespan)
 
 class FlightInput(BaseModel):
     duration: float = Field(..., description="ชั่วโมงบิน (1-12)")
